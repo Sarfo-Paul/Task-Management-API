@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform | Task Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <div id="auth-view" class="view-container active">
+        <div class="glass-panel auth-panel">
+            <h1 class="logo">PASS Platform.</h1>
+            <p class="subtitle">Experience frictionless task management.</p>
+            
+            <div class="tabs">
+                <button class="tab active" id="tab-login">Login</button>
+                <button class="tab" id="tab-register">Register</button>
+            </div>
+
+            <form id="auth-form">
+                <div id="name-group" class="input-group hidden">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn primary-btn" id="auth-submit">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-view" class="view-container hidden">
+        <nav class="navbar glass-panel">
+            <h1 class="logo small">PASS Platform.</h1>
+            <div class="nav-actions">
+                <span id="user-greeting" class="user-name">Hello, User</span>
+                <button class="btn logout-btn" id="btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <main class="dashboard">
+            <aside class="sidebar glass-panel">
+                <h2>New Task</h2>
+                <form id="task-form">
+                    <div class="input-group">
+                        <label>Title</label>
+                        <input type="text" id="task-title" required placeholder="Design system">
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea id="task-desc" rows="3" placeholder="Define color tokens..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Priority</label>
+                        <select id="task-priority">
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn primary-btn">+ Create Task</button>
+                </form>
+            </aside>
+
+            <section class="board">
+                <div class="column" id="todo-col">
+                    <div class="column-header">
+                        <h3>To Do</h3>
+                        <span class="count">0</span>
+                    </div>
+                    <div class="task-list" data-status="TODO"></div>
+                </div>
+                <div class="column" id="inprog-col">
+                    <div class="column-header">
+                        <h3>In Progress</h3>
+                        <span class="count">0</span>
+                    </div>
+                    <div class="task-list" data-status="IN_PROGRESS"></div>
+                </div>
+                <div class="column" id="done-col">
+                    <div class="column-header">
+                        <h3>Done</h3>
+                        <span class="count">0</span>
+                    </div>
+                    <div class="task-list" data-status="DONE"></div>
+                </div>
+            </section>
+        </main>
+        <div style="text-align: center; padding: 10px; color: var(--text-secondary); font-size: 0.8rem;">Developed by Paul Sarfo</div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+</html>
